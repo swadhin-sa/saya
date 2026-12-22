@@ -1,4 +1,4 @@
-# VS Code BYOM Studio
+# sya
 
 A **Bring Your Own Model (BYOM)** VS Code extension inspired by [`minhdevtry/agy-byom`](https://github.com/minhdevtry/agy-byom) — built natively for VS Code with **zero binary patching**.
 
@@ -15,7 +15,7 @@ A **Bring Your Own Model (BYOM)** VS Code extension inspired by [`minhdevtry/agy
   - `GET /v1/models` — enabled models + tier aliases
   - `POST /v1/chat/completions` — OpenAI-compatible (streaming, tool calling, replay cache)
   - `POST /v1/messages` — Anthropic-compatible messages endpoint
-  - `POST /mcp` — MCP JSON-RPC telemetry endpoint (`byom_status`, `byom_stats`, `byom_routes`)
+  - `POST /mcp` — MCP JSON-RPC telemetry endpoint (`sya_status`, `sya_stats`, `sya_routes`)
 - **BYOM Studio Webview Panel**  
   Theme-matching open canvas built with `--vscode-*` variables:
   - **Models**: instant filters (`All`, `Enabled`, `Fast`, `Off`), search, monochrome toggle switches, Fast flag, Test button, edit pricing/limits/system prompt
@@ -26,7 +26,7 @@ A **Bring Your Own Model (BYOM)** VS Code extension inspired by [`minhdevtry/agy
 - **One-Click Local Runtime Detection**  
   Auto-discovers local models from **Ollama** (`11434`), **LM Studio** (`1234`), **vLLM** (`8000`), and **llama.cpp** (`8080`).
 - **Built-in Telemetry Language Model Tools**  
-  Registers `byom_status`, `byom_stats`, and `byom_routes` as VS Code LM tools.
+  Registers `sya_status`, `sya_stats`, and `sya_routes` as VS Code LM tools.
 - **Security by Default**  
   API keys and optional gateway Bearer tokens live strictly in VS Code `SecretStorage` (never in `settings.json`). Upstream URLs pass an SSRF guard that blocks metadata hosts and requires HTTPS for remote endpoints.
 
@@ -37,7 +37,7 @@ npm install
 npm run verify   # typecheck + esbuild bundle + unit/integration tests
 ```
 
-Press **`F5`** in VS Code to launch an Extension Development Host with **VS Code BYOM Studio** loaded, then run **`BYOM: Open Studio`** from the Command Palette (or click **`BYOM 0m`** in the status bar).
+Press **`F5`** in VS Code to launch an Extension Development Host with **sya** loaded, then run **`sya: Open Studio`** from the Command Palette (or click **`sya 0m`** in the status bar).
 
 To package a `.vsix`:
 
@@ -47,9 +47,9 @@ npm run package
 
 ## Commands
 
-- `BYOM: Open Studio`
-- `BYOM: Detect Local Runtimes (Ollama, LM Studio, vLLM, llama.cpp)`
-- `BYOM: Start / Stop Local Gateway`
-- `BYOM: Run Doctor / Verify Setup`
-- `BYOM: Add or Update Provider API Key`
-- `BYOM: Copy Local Gateway URL`
+- `sya: Open Studio`
+- `sya: Detect Local Runtimes (Ollama, LM Studio, vLLM, llama.cpp)`
+- `sya: Start / Stop Local Gateway`
+- `sya: Run Doctor / Verify Setup`
+- `sya: Add or Update Provider API Key`
+- `sya: Copy Local Gateway URL`
