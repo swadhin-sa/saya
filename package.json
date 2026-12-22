@@ -1,0 +1,180 @@
+{
+  "name": "sya",
+  "displayName": "sya",
+  "description": "sya — Bring Your Own Model (BYOM) local loopback gateway, native Chat model picker provider, smart tier router, and Studio UI for VS Code — zero patching required.",
+  "version": "0.1.0",
+  "publisher": "local-sya",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.104.0"
+  },
+  "categories": [
+    "AI",
+    "Chat",
+    "Machine Learning",
+    "Other"
+  ],
+  "keywords": [
+    "byom",
+    "byok",
+    "llm",
+    "ollama",
+    "openrouter",
+    "anthropic",
+    "openai",
+    "deepseek",
+    "gateway",
+    "language-model"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "languageModelChatProviders": [
+      {
+        "vendor": "sya",
+        "displayName": "sya",
+        "managementCommand": "sya.openStudio"
+      }
+    ],
+    "languageModelTools": [
+      {
+        "name": "sya_status",
+        "displayName": "sya Status",
+        "modelDescription": "Inspect the sya local BYOM gateway health, uptime, configured providers, enabled models, and cooldown state.",
+        "canBeReferencedInPrompt": true,
+        "toolReferenceName": "sya_status",
+        "inputSchema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      {
+        "name": "sya_stats",
+        "displayName": "sya Stats",
+        "modelDescription": "Inspect request counts, token usage, estimated cost, cache hits, average latency, and recent sya gateway calls.",
+        "canBeReferencedInPrompt": true,
+        "toolReferenceName": "sya_stats",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "type": "number",
+              "description": "Maximum number of recent requests to include (default 10)."
+            }
+          }
+        }
+      },
+      {
+        "name": "sya_routes",
+        "displayName": "sya Routes",
+        "modelDescription": "Inspect sya tier routes (flash, flash_lite, pro), fallback chains, and active model bindings.",
+        "canBeReferencedInPrompt": true,
+        "toolReferenceName": "sya_routes",
+        "inputSchema": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    ],
+    "commands": [
+      {
+        "command": "sya.openStudio",
+        "title": "sya: Open Studio",
+        "icon": "$(server-process)"
+      },
+      {
+        "command": "sya.detectLocal",
+        "title": "sya: Detect Local Runtimes (Ollama, LM Studio, vLLM, llama.cpp)",
+        "icon": "$(search)"
+      },
+      {
+        "command": "sya.toggleGateway",
+        "title": "sya: Start / Stop Local Gateway",
+        "icon": "$(radio-tower)"
+      },
+      {
+        "command": "sya.runDoctor",
+        "title": "sya: Run Doctor / Verify Setup",
+        "icon": "$(pulse)"
+      },
+      {
+        "command": "sya.addApiKey",
+        "title": "sya: Add or Update Provider API Key",
+        "icon": "$(key)"
+      },
+      {
+        "command": "sya.copyGatewayUrl",
+        "title": "sya: Copy Local Gateway URL",
+        "icon": "$(copy)"
+      }
+    ],
+    "configuration": {
+      "title": "sya",
+      "properties": {
+        "sya.gateway.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Start the local loopback gateway automatically when VS Code starts."
+        },
+        "sya.gateway.host": {
+          "type": "string",
+          "default": "127.0.0.1",
+          "description": "Host interface for the local gateway (recommended: 127.0.0.1)."
+        },
+        "sya.gateway.port": {
+          "type": "number",
+          "default": 24180,
+          "minimum": 1024,
+          "maximum": 65535,
+          "description": "Port for the local loopback gateway."
+        },
+        "sya.gateway.requireAuthToken": {
+          "type": "boolean",
+          "default": false,
+          "description": "Require a Bearer token (stored in SecretStorage) for external HTTP requests to the local gateway."
+        },
+        "sya.cache.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable in-memory replay cache for identical non-streaming gateway requests."
+        },
+        "sya.cache.ttlSeconds": {
+          "type": "number",
+          "default": 300,
+          "minimum": 0,
+          "maximum": 86400,
+          "description": "TTL in seconds for cached gateway responses."
+        },
+        "sya.routing.cooldownSeconds": {
+          "type": "number",
+          "default": 60,
+          "minimum": 5,
+          "maximum": 3600,
+          "description": "Cooldown duration after an upstream HTTP 429 rate-limit response before retrying that key/provider."
+        },
+        "sya.security.allowRemoteHttp": {
+          "type": "boolean",
+          "default": false,
+          "description": "Allow non-HTTPS upstream URLs for non-loopback hosts. Keep false unless using a trusted private LAN server."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test dist-test/all.test.js",
+    "test:build": "node esbuild.mjs --test",
+    "verify": "npm run typecheck && npm run build && npm run test:build && npm test",
+    "package": "npx @vscode/vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.104.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.0"
+  }
+}
